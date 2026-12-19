@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.SauvegardeController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <HBox style="-fx-padding: 25 25 20 25;">
+        <VBox spacing="4">
+            <Label text="💾 Sauvegarde &amp; Restauration" styleClass="page-title"/>
+            <Label text="Protégez vos données en créant des sauvegardes régulières" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: #070d17; -fx-border-color: transparent;">
+        <VBox style="-fx-padding: 0 25 25 25; -fx-background-color: #070d17;" spacing="20">
+
+            <!-- Sauvegarde -->
+            <VBox styleClass="card" spacing="15">
+                <Label text="📤 Sauvegarder la Base de Données" styleClass="card-title"/>
+                <Label text="Crée une copie du fichier medical.db à l'emplacement de votre choix."
+                       style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;" wrapText="true"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Emplacement :" styleClass="form-label"/>
+                    <TextField fx:id="sauvegardePathField" prefWidth="450"
+                               promptText="Choisir un dossier de destination..." editable="false"/>
+                    <Button text="📁 Parcourir" styleClass="btn-secondary"
+                            onAction="#handleChoisirDossier"/>
+                </HBox>
+                <Button text="💾  Sauvegarder maintenant" styleClass="btn-primary"
+                        prefWidth="220" onAction="#handleSauvegarder"/>
+            </VBox>
+
+            <!-- Restauration -->
+            <VBox styleClass="card" spacing="15">
+                <Label text="📥 Restaurer une Sauvegarde" styleClass="card-title"/>
+                <Label text="⚠️ Attention : restaurer une sauvegarde remplacera toutes les données actuelles."
+                       style="-fx-text-fill: #f59e0b; -fx-font-size: 13px;" wrapText="true"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Fichier :" styleClass="form-label"/>
+                    <TextField fx:id="restaurationPathField" prefWidth="450"
+                               promptText="Sélectionner un fichier .db..." editable="false"/>
+                    <Button text="📁 Parcourir" styleClass="btn-secondary"
+                            onAction="#handleChoisirFichierRestauration"/>
+                </HBox>
+                <Button text="🔄  Restaurer" styleClass="btn-warning"
+                        prefWidth="220" onAction="#handleRestaurer"/>
+            </VBox>
+
+            <!-- Historique des sauvegardes -->
+            <VBox styleClass="card" spacing="12">
+                <Label text="📋 Informations sur la Base de Données" styleClass="card-title"/>
+                <GridPane hgap="20" vgap="10">
+                    <Label text="Chemin du fichier :" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblCheminDB" text="-" style="-fx-text-fill: #e2e8f0; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Taille :" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblTailleDB" text="-" style="-fx-text-fill: #2dd4bf; -fx-font-size: 13px; -fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Dernière modification :" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="lblDateModif" text="-" style="-fx-text-fill: #e2e8f0; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+                <Button text="🔄 Actualiser" styleClass="btn-secondary" onAction="#handleActualiserInfo"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

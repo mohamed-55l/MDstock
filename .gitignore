@@ -1,0 +1,43 @@
+# ── Maven build output ─────────────────────────────────
+target/
+dependency-reduced-pom.xml
+
+# ── Packaged application (publish via GitHub Releases) ──
+dist/
+*.exe
+*.msi
+*.zip
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# ── Local database and patient/stock data (NEVER COMMIT) ──
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+backups/
+
+# ── Eclipse ────────────────────────────────────────────
+bin/
+.project
+.classpath
+.settings/
+
+# ── IntelliJ IDEA ──────────────────────────────────────
+.idea/
+*.iml
+out/
+
+# ── VS Code ────────────────────────────────────────────
+.vscode/
+
+# ── Logs and temporary files ───────────────────────────
+*.log
+*.tmp
+*.bak
+hs_err_pid*
+
+# ── Operating system ───────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

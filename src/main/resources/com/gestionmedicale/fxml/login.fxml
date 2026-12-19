@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.gestionmedicale.controller.LoginController"
+           styleClass="login-root"
+           fx:id="rootPane">
+
+    <VBox alignment="CENTER" spacing="0">
+
+        <!-- Carte de connexion -->
+        <VBox styleClass="login-card" spacing="0"
+              maxWidth="420" minWidth="420">
+
+            <!-- En-tête avec logo -->
+            <VBox alignment="CENTER" spacing="12" style="-fx-padding: 40 40 30 40;">
+                <ImageView fitWidth="280" fitHeight="115" preserveRatio="true">
+                    <image>
+                        <Image url="@/com/gestionmedicale/images/logo.png"/>
+                    </image>
+                </ImageView>
+            </VBox>
+
+            <!-- Séparateur -->
+            <Separator styleClass="login-divider"/>
+
+            <!-- Formulaire -->
+            <VBox spacing="18" style="-fx-padding: 30 40 40 40;">
+
+                <!-- Email -->
+                <VBox spacing="6">
+                    <Label text="Adresse Email" styleClass="login-label"/>
+                    <TextField fx:id="emailField"
+                               promptText="admin@medical.com"
+                               styleClass="login-field"
+                               onAction="#handleLogin"/>
+                </VBox>
+
+                <!-- Mot de passe -->
+                <VBox spacing="6">
+                    <Label text="Mot de passe" styleClass="login-label"/>
+                    <PasswordField fx:id="passwordField"
+                                   promptText="••••••••"
+                                   styleClass="login-field"
+                                   onAction="#handleLogin"/>
+                </VBox>
+
+                <!-- Message d'erreur -->
+                <Label fx:id="errorLabel" text=""
+                       styleClass="login-error"
+                       wrapText="true"
+                       visible="false"/>
+
+                <!-- Bouton connexion -->
+                <Button text="🔐  Se connecter"
+                        fx:id="loginButton"
+                        styleClass="login-btn"
+                        maxWidth="Infinity"
+                        onAction="#handleLogin"/>
+
+            </VBox>
+        </VBox>
+
+        <!-- Version -->
+        <Label text="Version 1.0.0 — Tous droits réservés"
+               styleClass="login-version"
+               style="-fx-padding: 20 0 0 0;"/>
+
+    </VBox>
+
+</StackPane>

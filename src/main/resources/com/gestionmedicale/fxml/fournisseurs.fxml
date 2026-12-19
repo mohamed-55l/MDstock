@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.FournisseurController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <HBox style="-fx-padding: 25 25 15 25;" alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="🏭 Gestion des Fournisseurs" styleClass="page-title"/>
+            <Label fx:id="countLabel" text="" styleClass="page-subtitle"/>
+        </VBox>
+        <Button fx:id="btnAjouter" text="➕  Nouveau fournisseur"
+                styleClass="btn-primary" onAction="#handleAjouter"/>
+    </HBox>
+
+    <HBox style="-fx-padding: 0 25 15 25;" spacing="10">
+        <TextField fx:id="searchField" promptText="🔍  Rechercher un fournisseur..."
+                   styleClass="search-field" prefWidth="350" onKeyReleased="#handleRecherche"/>
+    </HBox>
+
+    <VBox style="-fx-padding: 0 25 25 25;" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableFournisseurs" VBox.vgrow="ALWAYS"
+                   style="-fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="200"/>
+                <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="130"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                <TableColumn fx:id="colResponsable" text="Responsable" prefWidth="160"/>
+                <TableColumn fx:id="colAdresse" text="Adresse" prefWidth="200"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="140"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun fournisseur trouvé" style="-fx-text-fill: #94a3b8;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

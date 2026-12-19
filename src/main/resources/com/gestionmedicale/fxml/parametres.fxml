@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.ParametreController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <HBox style="-fx-padding: 25 25 20 25;" alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="⚙️ Paramètres" styleClass="page-title"/>
+            <Label text="Configuration de l'application" styleClass="page-subtitle"/>
+        </VBox>
+        <Button text="💾  Enregistrer" styleClass="btn-primary" onAction="#handleSauvegarder"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-border-color: transparent;">
+        <VBox style="-fx-padding: 0 25 25 25;" spacing="20">
+
+            <!-- Établissement -->
+            <VBox styleClass="card" spacing="15">
+                <Label text="🏥 Informations de l'Établissement" styleClass="card-title"/>
+                <GridPane hgap="20" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="180"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nom de l'établissement :" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="nomEtablissementField" promptText="Ex: Hôpital Central"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Adresse :" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="adresseField" promptText="Adresse de l'établissement"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Téléphone :" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="telephoneField" promptText="+212 xxx xxx xxx"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Email :" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="emailField" promptText="contact@etablissement.ma"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Devise :" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="deviseCombo" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="200"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Thème -->
+            <VBox styleClass="card" spacing="15">
+                <Label text="🎨 Apparence" styleClass="card-title"/>
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <Label text="Thème :" styleClass="form-label"/>
+                    <ToggleGroup fx:id="themeGroup"/>
+                    <RadioButton text="🌞 Clair" fx:id="themeClair" toggleGroup="$themeGroup"/>
+                    <RadioButton text="🌙 Sombre" fx:id="themeSombre" toggleGroup="$themeGroup" disable="true"/>
+                </HBox>
+            </VBox>
+
+            <!-- Gestion des utilisateurs (admin seulement) -->
+            <VBox styleClass="card" spacing="15" fx:id="panelUtilisateurs">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="👥 Gestion des Utilisateurs" styleClass="card-title"/>
+                        <Label text="Administrateur uniquement" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                    </VBox>
+                    <Button text="➕  Nouvel utilisateur" styleClass="btn-primary"
+                            onAction="#handleAjouterUtilisateur"/>
+                </HBox>
+                <TableView fx:id="tableUtilisateurs" prefHeight="220">
+                    <columns>
+                        <TableColumn fx:id="colUtilNom" text="Nom" prefWidth="160"/>
+                        <TableColumn fx:id="colUtilEmail" text="Email" prefWidth="220"/>
+                        <TableColumn fx:id="colUtilRole" text="Rôle" prefWidth="130"/>
+                        <TableColumn fx:id="colUtilActif" text="Actif" prefWidth="80"/>
+                        <TableColumn fx:id="colUtilActions" text="Actions" prefWidth="150"/>
+                    </columns>
+                    <placeholder><Label text="Aucun utilisateur" style="-fx-text-fill: #94a3b8;"/></placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- À propos -->
+            <VBox styleClass="card" spacing="8">
+                <Label text="ℹ️ À propos" styleClass="card-title"/>
+                <Label text="MDstock — Gestion des Médicaments" style="-fx-text-fill: #94a3b8;"/>
+                <Label text="Version 1.0.0 — Développé avec Java 21 &amp; JavaFX" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                <Label text="Base de données : SQLite locale (medical.db)" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

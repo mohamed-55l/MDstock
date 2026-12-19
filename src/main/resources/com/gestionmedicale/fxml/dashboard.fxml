@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gestionmedicale.controller.DashboardController"
+            fitToWidth="true" fitToHeight="false"
+            hbarPolicy="NEVER"
+            style="-fx-background-color: #070d17; -fx-border-color: transparent;">
+
+    <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: #070d17;">
+
+        <!-- En-tête -->
+        <VBox styleClass="page-header" spacing="4">
+            <Label text="📊 Tableau de bord" styleClass="page-title"/>
+            <Label fx:id="subtitleLabel" text="Bienvenue — Vue d'ensemble du stock"
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- ===== CARTES KPI ===== -->
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33"/>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34"/>
+            </columnConstraints>
+
+            <!-- KPI 1 : Total accessoires -->
+            <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="0">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="kpi-icon-box, kpi-blue">
+                        <Label text="💊"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label fx:id="kpiTotalAccessoires" text="0" styleClass="kpi-value"/>
+                        <Label text="Médicaments" styleClass="kpi-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- KPI 2 : Quantité totale -->
+            <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="kpi-icon-box, kpi-green">
+                        <Label text="📦"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label fx:id="kpiQuantiteTotale" text="0" styleClass="kpi-value"
+                               style="-fx-text-fill: #10b981;"/>
+                        <Label text="En stock" styleClass="kpi-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- KPI 3 : Ruptures -->
+            <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="2">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="kpi-icon-box, kpi-red">
+                        <Label text="🚫"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label fx:id="kpiRuptures" text="0" styleClass="kpi-value"
+                               style="-fx-text-fill: #ef4444;"/>
+                        <Label text="Ruptures" styleClass="kpi-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- KPI 4 : Stock faible -->
+            <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="kpi-icon-box, kpi-orange">
+                        <Label text="⚠️"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label fx:id="kpiStockFaible" text="0" styleClass="kpi-value"
+                               style="-fx-text-fill: #f59e0b;"/>
+                        <Label text="Stock faible" styleClass="kpi-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- KPI 5 : Expirés -->
+            <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="kpi-icon-box, kpi-purple">
+                        <Label text="📅"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label fx:id="kpiExpires" text="0" styleClass="kpi-value"
+                               style="-fx-text-fill: #8b5cf6;"/>
+                        <Label text="Expirés" styleClass="kpi-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- KPI 6 : Bientôt expirés -->
+            <VBox styleClass="kpi-card" spacing="12" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <StackPane styleClass="kpi-icon-box, kpi-cyan">
+                        <Label text="⏰"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label fx:id="kpiBientotExpires" text="0" styleClass="kpi-value"
+                               style="-fx-text-fill: #06b6d4;"/>
+                        <Label text="Expirent bientôt" styleClass="kpi-label" wrapText="true"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </GridPane>
+
+        <!-- ===== GRAPHIQUES ===== -->
+        <HBox spacing="15">
+
+            <!-- BarChart : Top accessoires par quantité -->
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                        <Label text="📈 Top Médicaments par Quantité" styleClass="card-title"/>
+                <BarChart fx:id="barChart" minHeight="280"
+                          style="-fx-background-color: transparent;">
+                    <xAxis>
+                        <CategoryAxis label="" tickLabelRotation="-30"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Quantité"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- PieChart : Répartition par catégorie -->
+            <VBox styleClass="card" spacing="12" minWidth="340" maxWidth="340">
+                <Label text="🥧 Répartition par Catégorie" styleClass="card-title"/>
+                <PieChart fx:id="pieChart" minHeight="280"
+                          legendVisible="true" labelsVisible="false"
+                          style="-fx-background-color: transparent;"/>
+            </VBox>
+        </HBox>
+
+        <!-- ===== DERNIÈRES ENTRÉES / SORTIES ===== -->
+        <HBox spacing="15">
+
+            <!-- Dernières entrées -->
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="📥 Dernières Entrées de Stock" styleClass="card-title"/>
+                <TableView fx:id="tableEntrees" minHeight="200" maxHeight="220">
+                    <columns>
+                        <TableColumn fx:id="colEntreeAcc" text="Accessoire" prefWidth="180"/>
+                        <TableColumn fx:id="colEntreeFourn" text="Fournisseur" prefWidth="140"/>
+                        <TableColumn fx:id="colEntreeQte" text="Qté" prefWidth="60"/>
+                        <TableColumn fx:id="colEntreeDate" text="Date" prefWidth="130"/>
+                    </columns>
+                    <placeholder><Label text="Aucune entrée récente" style="-fx-text-fill: #94a3b8;"/></placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Dernières sorties -->
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="📤 Dernières Sorties de Stock" styleClass="card-title"/>
+                <TableView fx:id="tableSorties" minHeight="200" maxHeight="220">
+                    <columns>
+                        <TableColumn fx:id="colSortieAcc" text="Accessoire" prefWidth="180"/>
+                        <TableColumn fx:id="colSortieService" text="Service" prefWidth="130"/>
+                        <TableColumn fx:id="colSortieQte" text="Qté" prefWidth="60"/>
+                        <TableColumn fx:id="colSortieDate" text="Date" prefWidth="130"/>
+                    </columns>
+                    <placeholder><Label text="Aucune sortie récente" style="-fx-text-fill: #94a3b8;"/></placeholder>
+                </TableView>
+            </VBox>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

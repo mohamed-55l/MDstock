@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.RapportController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <HBox style="-fx-padding: 25 25 15 25;">
+        <VBox spacing="4">
+            <Label text="📄 Rapports &amp; Exports" styleClass="page-title"/>
+            <Label text="Générer et exporter vos rapports en PDF ou Excel" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: #070d17; -fx-border-color: transparent;">
+        <VBox style="-fx-padding: 0 25 25 25; -fx-background-color: #070d17;" spacing="15">
+
+            <!-- Inventaire complet -->
+            <VBox styleClass="card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📦" style="-fx-font-size:26px; -fx-background-color: rgba(20,184,166,0.2); -fx-background-radius:10; -fx-padding:8; -fx-text-fill: #2dd4bf;"/>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Inventaire Complet" styleClass="card-title"/>
+                        <Label text="Liste de tous les médicaments avec leur stock actuel"
+                               style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                    </VBox>
+                    <HBox spacing="10">
+                        <Button text="📄  PDF" styleClass="btn-danger" prefWidth="110"
+                                onAction="#handleInventairePDF"/>
+                        <Button text="📊  Excel" styleClass="btn-success" prefWidth="110"
+                                onAction="#handleInventaireExcel"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <!-- Historique entrées -->
+            <VBox styleClass="card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📥" style="-fx-font-size:26px; -fx-background-color: rgba(16,185,129,0.2); -fx-background-radius:10; -fx-padding:8; -fx-text-fill: #34d399;"/>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Historique des Entrées" styleClass="card-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Période :" style="-fx-font-size:12px; -fx-text-fill: #94a3b8;"/>
+                            <DatePicker fx:id="entreeDebut" promptText="Du" prefWidth="140"/>
+                            <DatePicker fx:id="entreeFin" promptText="Au" prefWidth="140"/>
+                        </HBox>
+                    </VBox>
+                    <HBox spacing="10">
+                        <Button text="📄  PDF" styleClass="btn-danger" prefWidth="110"
+                                onAction="#handleEntreesPDF"/>
+                        <Button text="📊  Excel" styleClass="btn-success" prefWidth="110"
+                                onAction="#handleEntreesExcel"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <!-- Historique sorties -->
+            <VBox styleClass="card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📤" style="-fx-font-size:26px; -fx-background-color: rgba(37,99,235,0.2); -fx-background-radius:10; -fx-padding:8; -fx-text-fill: #60a5fa;"/>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Historique des Sorties" styleClass="card-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Période :" style="-fx-font-size:12px; -fx-text-fill: #94a3b8;"/>
+                            <DatePicker fx:id="sortieDebut" promptText="Du" prefWidth="140"/>
+                            <DatePicker fx:id="sortieFin" promptText="Au" prefWidth="140"/>
+                        </HBox>
+                    </VBox>
+                    <HBox spacing="10">
+                        <Button text="📄  PDF" styleClass="btn-danger" prefWidth="110"
+                                onAction="#handleSortiesPDF"/>
+                        <Button text="📊  Excel" styleClass="btn-success" prefWidth="110"
+                                onAction="#handleSortiesExcel"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <!-- Produits en rupture -->
+            <VBox styleClass="card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="🚫" style="-fx-font-size:26px; -fx-background-color: rgba(239,68,68,0.2); -fx-background-radius:10; -fx-padding:8; -fx-text-fill: #f87171;"/>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Produits en Rupture de Stock" styleClass="card-title"/>
+                        <Label text="Articles dont le stock est à zéro"
+                               style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                    </VBox>
+                    <HBox spacing="10">
+                        <Button text="📄  PDF" styleClass="btn-danger" prefWidth="110"
+                                onAction="#handleRupturePDF"/>
+                        <Button text="📊  Excel" styleClass="btn-success" prefWidth="110"
+                                onAction="#handleRuptureExcel"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+            <!-- Produits expirés -->
+            <VBox styleClass="card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label text="📅" style="-fx-font-size:26px; -fx-background-color: rgba(245,158,11,0.2); -fx-background-radius:10; -fx-padding:8; -fx-text-fill: #fbbf24;"/>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Produits Expirés" styleClass="card-title"/>
+                        <Label text="Articles dont la date d'expiration est dépassée"
+                               style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+                    </VBox>
+                    <HBox spacing="10">
+                        <Button text="📄  PDF" styleClass="btn-danger" prefWidth="110"
+                                onAction="#handleExpiresPDF"/>
+                        <Button text="📊  Excel" styleClass="btn-success" prefWidth="110"
+                                onAction="#handleExpiresExcel"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

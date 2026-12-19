@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.gestionmedicale.controller.MainController"
+           fx:id="rootPane">
+
+    <BorderPane fx:id="mainBorderPane">
+
+        <!-- =================== SIDEBAR =================== -->
+        <left>
+            <VBox styleClass="sidebar" spacing="0">
+
+                <!-- En-tête sidebar -->
+                <HBox styleClass="sidebar-header" alignment="CENTER" spacing="0">
+                    <ImageView fitWidth="230" fitHeight="82" preserveRatio="true">
+                        <image>
+                            <Image url="@/com/gestionmedicale/images/logo.png"/>
+                        </image>
+                    </ImageView>
+                </HBox>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                            style="-fx-background-color: #030712; -fx-border-color: transparent;"
+                            VBox.vgrow="ALWAYS">
+                    <VBox spacing="2" style="-fx-padding: 10 10 10 10; -fx-background-color: #030712;">
+
+                        <!-- SECTION PRINCIPAL -->
+                        <Label text="PRINCIPAL" styleClass="nav-section-label"/>
+                        <Button fx:id="btnDashboard" text="📊  Tableau de bord"
+                                styleClass="nav-btn" onAction="#navigate" userData="dashboard"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnAlertes" text="🔔  Alertes"
+                                styleClass="nav-btn" onAction="#navigate" userData="alertes"
+                                maxWidth="Infinity">
+                            <graphic>
+                                <Label fx:id="alerteBadge" text="0" styleClass="alert-badge" visible="false"/>
+                            </graphic>
+                        </Button>
+
+                        <!-- SECTION STOCK -->
+                        <Label text="STOCK" styleClass="nav-section-label"/>
+                        <Button fx:id="btnAccessoires" text="💊  Médicaments"
+                                styleClass="nav-btn" onAction="#navigate" userData="accessoires"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnEntrees" text="📥  Entrées de stock"
+                                styleClass="nav-btn" onAction="#navigate" userData="entrees_stock"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnSorties" text="📤  Sorties de stock"
+                                styleClass="nav-btn" onAction="#navigate" userData="sorties_stock"
+                                maxWidth="Infinity"/>
+
+                        <!-- SECTION RÉFÉRENTIELS -->
+                        <Label text="RÉFÉRENTIELS" styleClass="nav-section-label"/>
+                        <Button fx:id="btnCategories" text="🏷️  Catégories"
+                                styleClass="nav-btn" onAction="#navigate" userData="categories"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnFournisseurs" text="🏭  Fournisseurs"
+                                styleClass="nav-btn" onAction="#navigate" userData="fournisseurs"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnServices" text="🏨  Services"
+                                styleClass="nav-btn" onAction="#navigate" userData="services"
+                                maxWidth="Infinity"/>
+
+                        <!-- SECTION OUTILS -->
+                        <Label text="OUTILS" styleClass="nav-section-label"/>
+                        <Button fx:id="btnRapports" text="📄  Rapports"
+                                styleClass="nav-btn" onAction="#navigate" userData="rapports"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnSauvegarde" text="💾  Sauvegarde"
+                                styleClass="nav-btn" onAction="#navigate" userData="sauvegarde"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="btnParametres" text="⚙️  Paramètres"
+                                styleClass="nav-btn" onAction="#navigate" userData="parametres"
+                                maxWidth="Infinity"/>
+
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Bouton déconnexion en bas -->
+                <VBox style="-fx-padding: 10 15 15 15; -fx-background-color: rgba(0,0,0,0.2);">
+                    <Button text="🚪  Déconnexion" styleClass="btn-deconnexion"
+                            maxWidth="Infinity" onAction="#handleDeconnexion"/>
+                </VBox>
+            </VBox>
+        </left>
+
+        <!-- =================== CONTENU PRINCIPAL =================== -->
+        <center>
+            <VBox>
+                <!-- Informations générales -->
+                <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+                    <VBox styleClass="topbar-brand" spacing="2">
+                        <Label text="MDstock" styleClass="topbar-title"/>
+                        <Label text="Gestion des médicaments" styleClass="topbar-subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox styleClass="topbar-info" alignment="CENTER_LEFT" spacing="2">
+                        <Label text="ÉTABLISSEMENT" styleClass="topbar-info-label"/>
+                        <Label text="Établissement Médical" styleClass="topbar-info-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Zone de contenu (pages chargées dynamiquement) -->
+                <StackPane fx:id="contentPane" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #070d17;"/>
+            </VBox>
+        </center>
+
+    </BorderPane>
+
+</StackPane>

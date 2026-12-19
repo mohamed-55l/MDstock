@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.AccessoireController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <!-- En-tête page -->
+    <HBox style="-fx-padding: 25 25 15 25;" alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="💊 Gestion des Médicaments" styleClass="page-title"/>
+            <Label fx:id="countLabel" text="Chargement..." styleClass="page-subtitle"/>
+        </VBox>
+        <Button fx:id="btnAjouter" text="➕  Ajouter un médicament"
+                styleClass="btn-primary" onAction="#handleAjouter"
+                disable="true"/>
+    </HBox>
+
+    <!-- Barre de filtre / recherche -->
+    <HBox style="-fx-padding: 0 25 15 25;" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍  Rechercher par nom, référence, marque..."
+                   styleClass="search-field" prefWidth="350"
+                   onKeyReleased="#handleRecherche"/>
+        <ComboBox fx:id="categorieFilter" promptText="Toutes les catégories"
+                  prefWidth="200" onAction="#handleFiltreCategorie"/>
+        <ComboBox fx:id="alerteFilter" promptText="Tous les statuts"
+                  prefWidth="180" onAction="#handleFiltreAlerte"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄  Actualiser" styleClass="btn-secondary" onAction="#handleActualiser"/>
+    </HBox>
+
+    <!-- Cartes des médicaments -->
+    <VBox style="-fx-padding: 0 25 25 25;" VBox.vgrow="ALWAYS" spacing="0">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                    styleClass="medicine-cards-scroll">
+            <FlowPane fx:id="cardsPane" hgap="16" vgap="16" prefWrapLength="1050"
+                      styleClass="medicine-cards-pane"/>
+        </ScrollPane>
+
+        <!-- Pied de la liste -->
+        <HBox style="-fx-padding: 12 5 0 5;" alignment="CENTER_LEFT" spacing="15">
+            <Label fx:id="totalLabel" text="" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Cliquez sur une carte pour voir les détails" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+        </HBox>
+    </VBox>
+
+</VBox>

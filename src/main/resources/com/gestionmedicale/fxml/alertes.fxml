@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.AlerteController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <HBox style="-fx-padding: 25 25 15 25;" alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label text="🔔 Alertes Stock" styleClass="page-title"/>
+            <Label fx:id="totalAlertesLabel" text="" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+    <HBox style="-fx-padding: 0 25 25 25;" spacing="15">
+
+        <!-- Ruptures -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="🚫" style="-fx-font-size:20px;"/>
+                <VBox spacing="2">
+                    <Label text="Ruptures de Stock" styleClass="card-title" style="-fx-text-fill: #ef4444;"/>
+                    <Label fx:id="lblCountRupture" text="0 article(s)" style="-fx-text-fill: #94a3b8; -fx-font-size:12px;"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tableRuptures" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colRuptureRef" text="Réf." prefWidth="100"/>
+                    <TableColumn fx:id="colRuptureNom" text="Nom" prefWidth="180"/>
+                    <TableColumn fx:id="colRuptureCategorie" text="Catégorie" prefWidth="120"/>
+                    <TableColumn fx:id="colRuptureQteMin" text="Qté Min." prefWidth="80"/>
+                </columns>
+                <placeholder><Label text="Aucune rupture ✅" style="-fx-text-fill: #10b981;"/></placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- Stock faible -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="⚠️" style="-fx-font-size:20px;"/>
+                <VBox spacing="2">
+                    <Label text="Stock Faible" styleClass="card-title" style="-fx-text-fill: #f59e0b;"/>
+                    <Label fx:id="lblCountFaible" text="0 article(s)" style="-fx-text-fill: #94a3b8; -fx-font-size:12px;"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tableFaibles" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colFaibleRef" text="Réf." prefWidth="100"/>
+                    <TableColumn fx:id="colFaibleNom" text="Nom" prefWidth="150"/>
+                    <TableColumn fx:id="colFaibleQteAct" text="En stock" prefWidth="80"/>
+                    <TableColumn fx:id="colFaibleQteMin" text="Seuil" prefWidth="70"/>
+                </columns>
+                <placeholder><Label text="Stock normal ✅" style="-fx-text-fill: #10b981;"/></placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <HBox style="-fx-padding: 0 25 25 25;" spacing="15">
+
+        <!-- Expirés -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="📅" style="-fx-font-size:20px;"/>
+                <VBox spacing="2">
+                    <Label text="Produits Expirés" styleClass="card-title" style="-fx-text-fill: #8b5cf6;"/>
+                    <Label fx:id="lblCountExpire" text="0 article(s)" style="-fx-text-fill: #94a3b8; -fx-font-size:12px;"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tableExpires" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colExpireRef" text="Réf." prefWidth="100"/>
+                    <TableColumn fx:id="colExpireNom" text="Nom" prefWidth="160"/>
+                    <TableColumn fx:id="colExpireDate" text="Date Exp." prefWidth="110"/>
+                    <TableColumn fx:id="colExpireQte" text="Qté" prefWidth="70"/>
+                </columns>
+                <placeholder><Label text="Aucun produit expiré ✅" style="-fx-text-fill: #10b981;"/></placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- Bientôt expirés -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="⏰" style="-fx-font-size:20px;"/>
+                <VBox spacing="2">
+                    <Label text="Bientôt Expirés (30j)" styleClass="card-title" style="-fx-text-fill: #06b6d4;"/>
+                    <Label fx:id="lblCountBientot" text="0 article(s)" style="-fx-text-fill: #94a3b8; -fx-font-size:12px;"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tableBientotExpires" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colBientotRef" text="Réf." prefWidth="100"/>
+                    <TableColumn fx:id="colBientotNom" text="Nom" prefWidth="160"/>
+                    <TableColumn fx:id="colBientotDate" text="Date Exp." prefWidth="110"/>
+                    <TableColumn fx:id="colBientotJours" text="Jours rest." prefWidth="90"/>
+                </columns>
+                <placeholder><Label text="Aucun produit concerné ✅" style="-fx-text-fill: #10b981;"/></placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

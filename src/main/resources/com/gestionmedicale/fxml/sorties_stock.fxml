@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gestionmedicale.controller.SortieStockController"
+      spacing="0" style="-fx-background-color: #070d17;">
+
+    <HBox style="-fx-padding: 25 25 15 25;" alignment="CENTER_LEFT" spacing="15">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="📤 Sorties de Stock" styleClass="page-title"/>
+            <Label fx:id="countLabel" text="" styleClass="page-subtitle"/>
+        </VBox>
+        <Button fx:id="btnAjouter" text="➕  Nouvelle sortie"
+                styleClass="btn-warning" onAction="#handleAjouter"/>
+    </HBox>
+
+    <HBox style="-fx-padding: 0 25 15 25;" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍  Rechercher..."
+                   styleClass="search-field" prefWidth="280" onKeyReleased="#handleRecherche"/>
+        <DatePicker fx:id="dateDebut" promptText="Date début" prefWidth="150"/>
+        <DatePicker fx:id="dateFin" promptText="Date fin" prefWidth="150"/>
+        <Button text="Filtrer" styleClass="btn-primary" onAction="#handleFiltreDate"/>
+        <Button text="Réinitialiser" styleClass="btn-secondary" onAction="#handleReset"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="📄 Exporter PDF" styleClass="btn-secondary" onAction="#handleExportPDF"/>
+        <Button text="📊 Exporter Excel" styleClass="btn-secondary" onAction="#handleExportExcel"/>
+    </HBox>
+
+    <VBox style="-fx-padding: 0 25 25 25;" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tableSorties" VBox.vgrow="ALWAYS"
+                   style="-fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 12, 0, 0, 3);">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colAccessoire" text="Médicament" prefWidth="200"/>
+                <TableColumn fx:id="colService" text="Service" prefWidth="150"/>
+                <TableColumn fx:id="colQuantite" text="Quantité" prefWidth="90"/>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+                <TableColumn fx:id="colMotif" text="Motif" prefWidth="220"/>
+                <TableColumn fx:id="colUtilisateur" text="Utilisateur" prefWidth="130"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="100"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune sortie enregistrée" style="-fx-text-fill: #94a3b8;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>
